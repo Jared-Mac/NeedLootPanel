@@ -1,0 +1,25 @@
+## Interface: 16001
+## Title: Need Loot Panel
+## Notes: Need's group loot and history windows with controls in EllesmereUI. Type /needui.
+## Author: PXY (Need), local EllesmereUI adaptation
+## Version: 3.1.0
+## X-Upstream-Version: Need 0.9.10
+## X-Distribution: Private build
+## IconTexture: Interface\Buttons\UI-GroupLoot-Dice-Up
+## SavedVariablesPerCharacter: NeedLootPanelDB, NeedLootPanelState
+## OptionalDeps: EllesmereUI
+
+Locale.lua
+Locale_deDE.lua
+Locale_esES.lua
+Locale_frFR.lua
+Locale_ruRU.lua
+Rolls.lua
+Store.lua
+Price.lua
+Upgrade.lua
+Panel.lua
+History.lua
+Keys.lua
+Options.lua
+Ellesmere.lua

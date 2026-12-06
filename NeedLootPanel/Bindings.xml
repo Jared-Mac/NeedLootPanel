@@ -1,0 +1,14 @@
+<Bindings>
+	<Binding name="NEEDLOOTPANEL_HISTORY" header="NEEDLOOTPANEL" category="ADDONS">
+		NeedLootPanelHotkey("history")
+	</Binding>
+	<Binding name="NEEDLOOTPANEL_LAST" category="ADDONS">
+		NeedLootPanelHotkey("last")
+	</Binding>
+	<Binding name="NEEDLOOTPANEL_FULL" category="ADDONS">
+		NeedLootPanelHotkey("full")
+	</Binding>
+	<Binding name="NEEDLOOTPANEL_OPTIONS" category="ADDONS">
+		NeedLootPanelHotkey("options")
+	</Binding>
+</Bindings>
