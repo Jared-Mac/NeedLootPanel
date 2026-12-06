@@ -128,7 +128,7 @@ N.AddLanguage("frFR", {
 ["Roll history for this dungeon or raid"] = "Historique des jets de ce donjon ou raid",
 ["%s rolled 100!"] = "%s fait 100 !",
 ["%s rolled a 1"] = "%s fait 1",
-["won %d"] = "gagné %d",
+["rolled %d"] = "a obtenu %d",
 ["choosing"] = "choisit",
 ["Need"] = "Besoin",
 ["Greed"] = "Cupidité",

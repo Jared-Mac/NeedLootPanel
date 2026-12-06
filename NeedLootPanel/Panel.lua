@@ -1231,22 +1231,17 @@ local function rowAt(l, i)
   r.icon = c:CreateTexture(nil, "ARTWORK")
   r.icon:SetSize(14, 14)
   r.icon:SetPoint("LEFT", c, "TOPLEFT", PAD + 3, mid)
-  r.roll = c:CreateFontString(nil, "ARTWORK", "GameFontHighlightSmall")
-  r.roll:SetWidth(24)
-  r.roll:SetJustifyH("RIGHT")
-  r.roll:SetPoint("LEFT", r.icon, "RIGHT", 2, 0)
   r.class = c:CreateTexture(nil, "ARTWORK")
   r.class:SetSize(13, 13)
-  r.class:SetPoint("LEFT", r.roll, "RIGHT", 6, 0)
+  r.class:SetPoint("LEFT", r.icon, "RIGHT", 6, 0)
   r.name = c:CreateFontString(nil, "ARTWORK", "GameFontHighlightSmall")
   r.name:SetPoint("LEFT", r.class, "RIGHT", 4, 0)
   r.name:SetJustifyH("LEFT")
-  -- How many items they've already won this run.
-  r.wins = c:CreateFontString(nil, "ARTWORK", "GameFontDisableSmall")
-  r.wins:SetPoint("LEFT", r.name, "RIGHT", 5, 0)
+  r.roll = c:CreateFontString(nil, "ARTWORK", "GameFontHighlightSmall")
+  r.roll:SetPoint("LEFT", r.name, "RIGHT", 5, 0)
   r.check = c:CreateTexture(nil, "ARTWORK")
   r.check:SetSize(13, 13)
-  r.check:SetPoint("LEFT", r.wins, "RIGHT", 3, 0)
+  r.check:SetPoint("LEFT", r.roll, "RIGHT", 3, 0)
   -- Upgrade % (BETA): how much better or worse the item is for them.
   r.gain = c:CreateFontString(nil, "ARTWORK", "GameFontHighlightSmall")
   r.gain:SetPoint("LEFT", r.check, "RIGHT", 2, 0)
@@ -1254,7 +1249,7 @@ local function rowAt(l, i)
   r.spec = c:CreateFontString(nil, "ARTWORK", "GameFontDisableSmall")
   r.spec:SetPoint("RIGHT", c, "TOPRIGHT", -(PAD + 9), mid)
   r.spec:SetJustifyH("RIGHT")
-  r.parts = { r.icon, r.roll, r.class, r.name, r.wins, r.check, r.gain, r.spec }
+  r.parts = { r.icon, r.class, r.name, r.roll, r.check, r.gain, r.spec }
   l.rows[i] = r
   return r
 end
@@ -1462,7 +1457,8 @@ local function fillList(l, drop, inWindow, onIcon)
     else
       setArt(r.icon, KIND[p.kind])
     end
-    r.roll:SetText(p.roll and tostring(p.roll) or "")
+    local roll = not choosing and p.kind ~= N.PASS and p.roll
+    r.roll:SetText(roll and roll > 0 and L["rolled %d"]:format(roll) or "")
     -- With the fun effects on, a 100 shows in gold and a 1 in red, and each plays its effect once.
     local fun = funOn()
     if fun and p.roll == 100 then
@@ -1475,12 +1471,9 @@ local function fillList(l, drop, inWindow, onIcon)
     if not choosing then cheer(l, drop, p) end
     setClassIcon(r.class, p.class)
     r.name:SetText(colored(N.IsMe(p) and L["You"] or p.name, p.class))
-    local won = N.WinsBefore(drop, p.name)
-    r.wins:SetText(won > 0 and L["won %d"]:format(won) or "")
     if p.winner then setArt(r.check, KIND.check) else r.check:Hide() end
     r.gain:SetText(N.Upgrade and N.Upgrade.Text(N.Upgrade.For(drop, p)) or "")
-    -- Right after the check mark for the winner; for everyone else, right after their name.
-    local after = p.winner and r.check or r.wins
+    local after = p.winner and r.check or r.roll
     if r.gainAfter ~= after then
       r.gainAfter = after
       r.gain:ClearAllPoints()

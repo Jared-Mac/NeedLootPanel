@@ -128,7 +128,7 @@ N.AddLanguage("esES", {
 ["Roll history for this dungeon or raid"] = "Historial de tiradas de esta mazmorra o banda",
 ["%s rolled 100!"] = "¡%s saca 100!",
 ["%s rolled a 1"] = "%s saca un 1",
-["won %d"] = "ganó %d",
+["rolled %d"] = "sacó %d",
 ["choosing"] = "eligiendo",
 ["Need"] = "Necesidad",
 ["Greed"] = "Codicia",

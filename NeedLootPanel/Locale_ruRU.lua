@@ -130,7 +130,7 @@ N.AddLanguage("ruRU", {
 ["Roll history for this dungeon or raid"] = "История бросков в этом подземелье или рейде",
 ["%s rolled 100!"] = "%s: 100!",
 ["%s rolled a 1"] = "%s: 1",
-["won %d"] = "побед: %d",
+["rolled %d"] = "бросок %d",
 ["choosing"] = "выбирает",
 ["Need"] = "Нужно",
 ["Greed"] = "Не откажусь",

@@ -128,7 +128,7 @@ N.AddLanguage("deDE", {
 ["Roll history for this dungeon or raid"] = "Wurfverlauf für diesen Dungeon oder Schlachtzug",
 ["%s rolled 100!"] = "%s würfelt 100!",
 ["%s rolled a 1"] = "%s würfelt eine 1",
-["won %d"] = "gewann %d",
+["rolled %d"] = "würfelte %d",
 ["choosing"] = "wählt",
 ["Need"] = "Bedarf",
 ["Greed"] = "Gier",
